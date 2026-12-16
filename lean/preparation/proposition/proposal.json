@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.$$",
+      "id": "prime-distance-sum",
+      "lean_fragment": "noncomputable def erdos950ReciprocalPrimeDistanceSum (n : ℕ) : ℝ :=\n  ∑ p ∈ (Finset.range n).filter Nat.Prime, (1 : ℝ) / ((n : ℝ) - (p : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ ranges over all natural numbers. The sum includes exactly the primes $p$ with $p<n$ and has value zero when the index set is empty.",
+      "id": "all-naturals-and-empty-sum",
+      "lean_fragment": "noncomputable def erdos950ReciprocalPrimeDistanceSum (n : ℕ) : ℝ :=\n  ∑ p ∈ (Finset.range n).filter Nat.Prime, (1 : ℝ) / ((n : ℝ) - (p : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that\n$$\\liminf_{n\\to\\infty} f(n)=1?$$",
+      "id": "lower-limit-equals-one",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (Filter.atTop : Filter ℕ).liminf\n    (fun n : ℕ ↦ (erdos950ReciprocalPrimeDistanceSum n : EReal)) = (1 : EReal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23b8a01c46c55c01cad75ac21fc9d45dceb83656",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the sum as a finite real sum over primes strictly below the input and states the exact equality for its lower limit along all natural numbers.",
+      "credit": "Paul Erdős proposed this equality in 1977. He credits de Bruijn and Turán with jointly studying the sum, records two moment asymptotics, and derives a positive lower bound from Hoheisel’s estimate. Guth and Maynard’s short-interval theorem also gives a positive lower bound.",
+      "motivation": "The reciprocal sum gives nearer smaller primes more weight. Erdős asks whether the lower limit of these sums over the natural numbers is exactly one.",
+      "statement": "For each natural number $n$, let\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.$$\nIs it true that\n$$\\liminf_{n\\to\\infty} f(n)=1?$$",
+      "title": "Lower limit of the reciprocal sum of distances to smaller primes"
+    },
+    "zh": {
+      "contribution": "形式化陈述用实数有限和表示严格小于输入的素数的距离倒数，并沿所有自然数陈述下极限恰好等于一。",
+      "credit": "保罗·埃尔德什于 1977 年提出这个等式。他记载自己与德布鲁因、图兰共同研究了该倒数和，在原文列出两个矩的渐近式，并用霍海泽尔的估计得到正下界。古思和梅纳德的短区间素数定理也能推出正下界。",
+      "motivation": "距离越近的较小素数在倒数和中权重越大。埃尔德什问，沿所有自然数取这些和的下极限是否恰好为一。",
+      "statement": "对每个自然数 $n$，定义\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.$$\n是否有\n$$\\liminf_{n\\to\\infty} f(n)=1?$$",
+      "title": "到较小素数的距离倒数和的下极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-040058-667A-LowerLimitOfReciprocalDistancesToSmallerPrimes",
+  "review_scope": {
+    "boundary_cases": "n 为 0、1 或 2 时素数指标集为空。n 本身为素数时仍被排除，每个纳入的实数分母均为正。",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop 用 ℕ 上的 atTop 计算序列的 liminf，将每个实数值嵌入 EReal 后比较下极限与 EReal 的一。",
+      "correspondence": "管理详情的英文题面、假设和来源与冻结原稿对应。中译保持相同的全体自然数、严格素数指标、空和约定与极限等式。",
+      "definitions": "Finset.range n 取严格小于 n 的自然数，Nat.Prime 给出素数条件，分子、减法与除法均在 ℝ 中求值。",
+      "hypotheses": "对序列下标唯一的类型限制是 n 属于 ℕ。素性与严格不等式限制求和指标 p。",
+      "reviewer": "site-review-Ecn5OOwHhpJBBNSaE66Ij285VjjALm7NWcjO2We425w",
+      "scope": "本题选取式（3）左半。原文同一行的上极限及接下来关于增长阶的提问各有自己的结论。",
+      "source_statement": "原刊第 8 节印刷第 62 页用式（1）定义 f(n)，第 63 页接在 “It is likely that” 后的式（3）左半写出下极限等于一。"
+    },
+    "dependencies": "冻结 Lean 文件导入 Mathlib，调用有限集求和、Nat.Prime、实数强制转换和 EReal 上的下极限。原刊的矩估计及短区间素数定理提供背景。",
+    "domains": "n 和 p 是自然数。有限和取 ℝ 值。EReal 容纳无穷下极限，命题指定的值是其中的有限数一。",
+    "nonvacuity": "当 n=3 时唯一指标是 p=2，和为一。随 n 增长，自然数尾部始终非空，命题有实际的渐近内容。",
+    "preparer": "site-publication-23b8a01c46c55c01cad75ac21fc9d45dceb83656",
+    "reviewer": "site-review-Ecn5OOwHhpJBBNSaE66Ij285VjjALm7NWcjO2We425w",
+    "source_sha256": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72",
+    "target_digest": "97d32116d3cb90893814dcdb559d5dc01a9bf7cdc30ba6e07ee1729ace4b6c2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 8, printed page 62, equation (1), and printed page 63, first clause of equation (3) following “It is likely that”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the exact lower limit. De Bruijn, Erdős and Turán studied the reciprocal sum and are credited in the source with the two mean asymptotics. Erdős also recorded a positive lower limit using Hoheisel’s short-interval estimate.",
+    "revision": "23b8a01c46c55c01cad75ac21fc9d45dceb83656",
+    "sha256": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72"
+  },
+  "source_digest": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72",
+  "sources": {
+    "README.md": {
+      "sha256": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def erdos950ReciprocalPrimeDistanceSum (n : ℕ) : ℝ :=\n  ∑ p ∈ (Finset.range n).filter Nat.Prime, (1 : ℝ) / ((n : ℝ) - (p : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  (Filter.atTop : Filter ℕ).liminf\n    (fun n : ℕ ↦ (erdos950ReciprocalPrimeDistanceSum n : EReal)) = (1 : EReal)\n",
+    "state": "preparing",
+    "target_digest": "97d32116d3cb90893814dcdb559d5dc01a9bf7cdc30ba6e07ee1729ace4b6c2f"
+  },
+  "target_id": "proposition"
+}

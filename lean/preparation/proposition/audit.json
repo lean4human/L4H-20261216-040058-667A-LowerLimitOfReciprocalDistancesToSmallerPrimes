@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=n 由 range n 自动排除，纳入的分母 n−p 严格为正。对于没有较小素数的输入，有限和为零。",
+      "clause": "prime-distance-sum",
+      "conclusion": "Lean 定义得到原刊式（1）的实数值 f(n)，与双语题面的有限倒数和逐项相等。",
+      "definitions": "Nat.Prime 从有限集选取素数。分子显式为实数一，两个自然数先映到 ℝ，再对差取实数倒数。",
+      "dependencies": "有限指标由 Mathlib 的 Finset.range 和 Nat.Prime 实现，ℝ 中的减法和除法给出原文的权重。",
+      "hypotheses": "p<n 与 p 为素数是求和的筛选条件。Lean 定义只有一个自然数参数 n，可用于每个下标。",
+      "nonvacuity": "在 n=3 时素数二恰好满足筛选条件，项值为 1/(3−2)=1，直接检验差的方向和求和域。",
+      "quantifiers": "题面为每个自然数 n 定义一项。Finset.range n 让内层指标 p 遍历且仅遍历小于 n 的自然数。",
+      "scope_and_credit": "对应原刊第 62 页式（1）。Erdős 在引入该和时共同署名 de Bruijn 与 Turán 的前期研究。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=0、1、2 时没有任何更小素数，三个值均为零。n=2 时排除 p=2 也体现了严格不等式。",
+      "clause": "all-naturals-and-empty-sum",
+      "conclusion": "对任意自然数 n 都定义了实数 f(n)，指标集为空时值为零，正是冻结原稿陈述的约定。",
+      "definitions": "空和由有限集求和的加法单位元实现。p 的严格上界和素性测试直接决定哪些输入具有空指标集。",
+      "dependencies": "Finset.range 枚举确定的有限域，Nat.Prime 给出可判定筛选，Mathlib 实数加法的零实现空和。",
+      "hypotheses": "n 没有正性、素性或同余限制。严格不等式只施加于被求和的素数 p 和当前 n。",
+      "nonvacuity": "从 n=3 开始素数二始终纳入求和，所以空集约定只处理序列开头的有限项。",
+      "quantifiers": "题面假设明确 n 遍历所有自然数。Lean 的函数参数是 ℕ，后续 atTop 取该类型的全部尾部。",
+      "scope_and_credit": "原刊的素数和沿整数 n 趋于无穷。冻结稿将自然数零纳入定义，加入有限个初值不影响这个渐近命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限个初值无须舍弃。即使序列的下极限先验上可能为扩展实数中的无穷值，等式仍有定义。",
+      "clause": "lower-limit-equals-one",
+      "conclusion": "等式右边是 EReal 中的有限常数一。命题要求下极限精确取该值，覆盖原刊式（3）左半。",
+      "definitions": "先以 ℝ 计算 f(n)，再逐项嵌入 EReal。扩展实数的 liminf 用于表达同一个序列下极限。",
+      "dependencies": "量化与极限由 Mathlib 的 Filter.atTop、Filter.liminf 和 EReal 表达，只引用同一个文件第 5–6 行的实数有限和。",
+      "hypotheses": "该闭命题没有额外前提。ℕ 上的 atTop 与原刊的 n 趋于无穷相对应。",
+      "nonvacuity": "每个自然数尾部都有无穷多个下标。下极限等于一要求所有充分大的项有 1−ε 下界，且任意晚处都有不超过 1+ε 的项。",
+      "quantifiers": "Filter.atTop 在 ℕ 上表示 n 最终超过每个自然数阈值，所以 liminf 用的是整条自然数序列的尾部。",
+      "scope_and_credit": "原刊第 63 页式（3）左半由 Erdős 提出。Hoheisel 的估计提供正下界，矩渐近提供平均意义的信息，Guth–Maynard 推论 1.3 提供短区间素数计数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4add2b8c93c255968e322202eac2dd2be69d24923bfe66fbee5668a745705f57",
+  "repository": "lean4human/L4H-20261216-040058-667A-LowerLimitOfReciprocalDistancesToSmallerPrimes",
+  "reviewer_operation": "site-review-Ecn5OOwHhpJBBNSaE66Ij285VjjALm7NWcjO2We425w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对了 Erdős 原刊第 8 节印刷第 62–63 页及相邻段落。式（1）的严格素数指标与式（3）左半一起给出本站命题的全部条件和结论。式（2）记录一阶矩和二阶矩的平均渐近，接着以 Hoheisel 的短区间估计给出正下界。两处结果只提供关于精确等式的部分信息。Formal Conjectures 固定提交的第 44–50 行将同一命题标记为开放，Bloom 的 E950 页面也列出同一问题。",
+  "source_digest": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72",
+  "target_id": "proposition"
+}
