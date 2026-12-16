@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-040058-667A-LowerLimitOfReciprocalDistancesToSmallerPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "97d32116d3cb90893814dcdb559d5dc01a9bf7cdc30ba6e07ee1729ace4b6c2f",
+      "source": {
+        "revision": "23b8a01c46c55c01cad75ac21fc9d45dceb83656",
+        "path": "README.md",
+        "sha256": "804560a207bcff4f285997b70ac99f37beaab20fdc090c5e658f9464e0722a72",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 8, printed page 62, equation (1), and printed page 63, first clause of equation (3) following “It is likely that”.",
+        "prior_credit": "Paul Erdős proposed the exact lower limit. De Bruijn, Erdős and Turán studied the reciprocal sum and are credited in the source with the two mean asymptotics. Erdős also recorded a positive lower limit using Hoheisel’s short-interval estimate."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, let\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.$$\nIs it true that\n$$\\liminf_{n\\to\\infty} f(n)=1?$$",
+          "title": "Lower limit of the reciprocal sum of distances to smaller primes",
+          "value": "Fixes the sharp lower asymptotic value of the weighted contribution of all smaller primes and identifies the eventual lower bound that a solution must settle."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，定义\n$$f(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.$$\n是否有\n$$\\liminf_{n\\to\\infty} f(n)=1?$$",
+          "title": "到较小素数的距离倒数和的下极限",
+          "value": "将所有较小素数的加权贡献固定为一个精确的下极限问题，明确解答须判定其最终下界能否逼近一。"
+        }
+      }
+    }
+  }
 }
